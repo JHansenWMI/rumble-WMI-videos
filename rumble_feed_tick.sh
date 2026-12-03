@@ -10,6 +10,12 @@
 # Tripwire change -> same full scrape (publish_rumble_feed.sh).
 # Tripwire fetch/parse failure -> log and skip (do not hammer Rumble).
 #
+# After every tick (unchanged, scrape, or error), fast-forward the main
+# checkout and the intranet Website Update worktree to origin/main when it
+# is safe: expected branch, clean tree, no rebase/merge, no publish lock.
+# Never reset, merge-commit, or force. Failures are logged and ignored.
+# Manual: ./rumble_feed_tick.sh --sync-checkouts
+#
 # Launchd will not start the next tick while this one is still running.
 # Each step has a time limit. On expiry, append a stack sample to
 # rumble-feed-stuck.log and stop the process group.
@@ -18,11 +24,20 @@ set -euo pipefail
 SCRIPT_DIR="${0:A:h}"
 cd "$SCRIPT_DIR"
 
+SYNC_ONLY=0
+if [[ "${1:-}" == "--sync-checkouts" ]]; then
+  SYNC_ONLY=1
+fi
+
 # Tripwire normally finishes in a few seconds. fetch_html's own cap is 30s.
 TRIPWIRE_LIMIT_SECS=60
 # Recent full scrapes finished in about 2 minutes. Pillow adds image downloads.
 SCRAPE_LIMIT_SECS=900
+# Fetch + fast-forward of the two persistent checkouts.
+CHECKOUT_SYNC_LIMIT_SECS=60
 STUCK_LOG="${RUMBLE_FEED_STUCK_LOG:-/Users/wmiadmin/Library/Logs/rumble-feed-stuck.log}"
+THISMAC_ENV="${THISMAC_ENV:-$HOME/dev/thismac.env}"
+LOCK_DIR="$SCRIPT_DIR/.publish.lock"
 
 log() {
   print -r -- "[$(date '+%Y-%m-%d %H:%M:%S')] $*"
@@ -120,6 +135,158 @@ stop_process_group() {
   fi
 }
 
+thismac_key() {
+  local key="$1" line
+  [[ -f "$THISMAC_ENV" ]] || return 0
+  line="$(grep -E "^${key}=" "$THISMAC_ENV" | tail -1 || true)"
+  print -r -- "${line#*=}"
+}
+
+intranet_checkout_path() {
+  local p
+  p="${INTRANET_RUMBLE_WORKTREE:-}"
+  if [[ -z "$p" ]]; then
+    p="$(thismac_key INTRANET_RUMBLE_WORKTREE)"
+  fi
+  if [[ -z "$p" ]]; then
+    p="${SCRIPT_DIR:h}/rumble-WMI-videos-intranet"
+  fi
+  print -r -- "$p"
+}
+
+publish_lock_held() {
+  [[ -d "$LOCK_DIR" ]] || return 1
+  local oldpid
+  oldpid="$(cat "$LOCK_DIR/pid" 2>/dev/null || true)"
+  if [[ -n "$oldpid" ]] && kill -0 "$oldpid" 2>/dev/null; then
+    return 0
+  fi
+  return 1
+}
+
+checkout_busy() {
+  local repo="$1"
+  local gd
+  gd="$(git -C "$repo" rev-parse --git-dir 2>/dev/null)" || return 0
+  [[ -e "$gd/MERGE_HEAD" || -e "$gd/REBASE_HEAD" || -d "$gd/rebase-merge" || -d "$gd/rebase-apply" || -e "$gd/CHERRY_PICK_HEAD" || -e "$gd/REVERT_HEAD" ]]
+}
+
+# Fast-forward one persistent checkout to origin/main when safe.
+# kind is "main" (must be on main) or "intranet" (must be on intranet-draft-*).
+sync_one_checkout() {
+  local repo="$1"
+  local kind="$2"
+  local label="$3"
+  local br porcelain ahead behind
+
+  if [[ ! -e "$repo/.git" ]]; then
+    log "Checkout sync skipped ($label): folder missing."
+    return 0
+  fi
+  if ! git -C "$repo" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    log "Checkout sync skipped ($label): not a git checkout."
+    return 0
+  fi
+
+  br="$(git -C "$repo" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  if [[ "$kind" == "main" ]]; then
+    if [[ "$br" != "main" ]]; then
+      log "Checkout sync skipped ($label): on ${br:-unknown}, not main."
+      return 0
+    fi
+  else
+    if [[ ! "$br" =~ ^intranet-draft-[A-Za-z0-9_-]+$ ]]; then
+      log "Checkout sync skipped ($label): on ${br:-unknown}, not an intranet-draft branch."
+      return 0
+    fi
+  fi
+
+  if checkout_busy "$repo"; then
+    log "Checkout sync skipped ($label): merge or rebase in progress."
+    return 0
+  fi
+
+  porcelain="$(git -C "$repo" status --porcelain 2>/dev/null || print -r -- "?")"
+  if [[ -n "$porcelain" ]]; then
+    log "Checkout sync skipped ($label): working tree is not clean."
+    return 0
+  fi
+
+  ahead="$(git -C "$repo" rev-list --count origin/main..HEAD 2>/dev/null || true)"
+  if [[ -z "$ahead" ]]; then
+    log "Checkout sync skipped ($label): could not compare to origin/main."
+    return 0
+  fi
+  if [[ "$ahead" != "0" ]]; then
+    log "Checkout sync skipped ($label): $ahead local commit(s) not on origin/main."
+    return 0
+  fi
+
+  behind="$(git -C "$repo" rev-list --count HEAD..origin/main 2>/dev/null || true)"
+  if [[ "${behind:-0}" == "0" ]]; then
+    return 0
+  fi
+
+  if git -C "$repo" merge --ff-only --quiet origin/main; then
+    log "Checkout sync: $label fast-forwarded to origin/main (${behind} commit(s))."
+  else
+    log "Checkout sync skipped ($label): fast-forward failed."
+  fi
+  return 0
+}
+
+delete_stale_intranet_drafts() {
+  local intra current b
+  local -a branches deleted
+  deleted=()
+  intra="$(intranet_checkout_path)"
+  current=""
+  if git -C "$intra" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    current="$(git -C "$intra" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+  fi
+  branches=("${(@f)$(git -C "$SCRIPT_DIR" branch --format='%(refname:short)' --list 'intranet-draft-*' 2>/dev/null)}")
+  for b in "${branches[@]}"; do
+    [[ -n "$b" ]] || continue
+    [[ "$b" == "$current" ]] && continue
+    if git -C "$SCRIPT_DIR" branch -d "$b" >/dev/null 2>&1; then
+      deleted+=("$b")
+    fi
+  done
+  if (( ${#deleted} > 0 )); then
+    log "Checkout sync: deleted stale merged branch(es): ${deleted[*]}"
+  fi
+  return 0
+}
+
+sync_persistent_checkouts() {
+  setopt LOCAL_OPTIONS
+  set +e
+  if publish_lock_held; then
+    log "Checkout sync skipped: publish lock is held."
+    return 0
+  fi
+  if ! git -C "$SCRIPT_DIR" fetch origin >/dev/null 2>&1; then
+    log "Checkout sync skipped: git fetch failed."
+    return 0
+  fi
+  sync_one_checkout "$SCRIPT_DIR" main "main checkout"
+  sync_one_checkout "$(intranet_checkout_path)" intranet "intranet worktree"
+  delete_stale_intranet_drafts
+  return 0
+}
+
+run_checkout_sync_bounded() {
+  local rc
+  run_bounded "$CHECKOUT_SYNC_LIMIT_SECS" "checkout sync" /bin/zsh "$SCRIPT_DIR/rumble_feed_tick.sh" --sync-checkouts
+  rc=$?
+  if [[ $rc -eq 124 ]]; then
+    log "Checkout sync stopped on time limit."
+  elif [[ $rc -ne 0 ]]; then
+    log "Checkout sync skipped: exited $rc."
+  fi
+  return 0
+}
+
 FULL_SLOTS=(
   04:05
   08:05
@@ -175,6 +342,14 @@ run_full() {
   fi
   return $rc
 }
+
+if [[ "$SYNC_ONLY" == 1 ]]; then
+  sync_persistent_checkouts
+  exit 0
+fi
+
+# Preserve the tick's exit status. In zsh an EXIT trap otherwise replaces it.
+trap 'rc=$?; run_checkout_sync_bounded || true; exit $rc' EXIT
 
 if is_full_slot; then
   run_full "scheduled $now"
