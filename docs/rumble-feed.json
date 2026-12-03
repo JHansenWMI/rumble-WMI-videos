@@ -1,9 +1,22 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Thu, 03 Dec 2026 02:52:35 +0000",
-  "updated": "2026-12-02 18:52:35 PST",
+  "generatedAt": "Thu, 03 Dec 2026 14:07:39 +0000",
+  "updated": "2026-12-03 06:07:39 PST",
   "itemCount": 90,
   "items": [
+    {
+      "title": "Turning Compassion into Action",
+      "link": "https://rumble.com/v7jbif0-turning-compassion-into-action.html",
+      "pubDate": "Thu, 03 Dec 2026 13:58:47 +0000",
+      "media:content": "https://hugh.cdn.rumble.cloud/video/fwe2/a5/s8/1/8/d/A/k/8dAkB.OvCc-small-Turning-Compassion-into-Act..jpg",
+      "guid": "452057094",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
+      "channelName": "WARNING TV - Jonathan Hansen",
+      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
+      "videoId": "v7h55hi",
+      "scheduledTime": "Thu, 03 Dec 2026 14:10:00 +0000",
+      "updated": "2026-12-03 06:07:39 PST"
+    },
     {
       "title": "Restoring Hope, Restoring Lives - Dec 2",
       "link": "https://rumble.com/v7jalhm-restoring-hope-restoring-lives.html",
@@ -1071,18 +1084,6 @@
       "channelUrl": "https://rumble.com/c/c-7899090",
       "videoId": "v7d28g0",
       "updated": "2026-09-08 07:06:58 PDT"
-    },
-    {
-      "title": "Baverton and Nelspruit Sunday Service in South Africa",
-      "link": "https://rumble.com/shorts/v7f73f8",
-      "pubDate": "Mon, 07 Sep 2026 14:48:18 +0000",
-      "media:content": "https://jhansenwmi.github.io/rumble-WMI-videos/site-thumbs/baberton-nelspruit-sunday-service-16x9.jpg",
-      "guid": "445132574",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/shorts",
-      "channelName": "The Overcoming Women",
-      "channelUrl": "https://rumble.com/c/TheOvercomingWomen",
-      "videoId": "v7d0qhq",
-      "updated": "2026-11-07 10:37:30 PST"
     }
   ]
 }
