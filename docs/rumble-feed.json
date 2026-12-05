@@ -1,9 +1,22 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Fri, 04 Dec 2026 09:37:46 +0000",
-  "updated": "2026-12-04 01:37:46 PST",
+  "generatedAt": "Sat, 05 Dec 2026 18:22:56 +0000",
+  "updated": "2026-12-05 10:22:56 PST",
   "itemCount": 90,
   "items": [
+    {
+      "title": "Hanukkah",
+      "link": "https://rumble.com/v7jfobw-hanukkah.html",
+      "pubDate": "Sat, 05 Dec 2026 18:09:28 +0000",
+      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/0d/s8/1/S/F/j/l/SFjlB.OvCc-small-Hanukkah..jpg",
+      "guid": "452251382",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
+      "channelName": "WARNING TV - Jonathan Hansen",
+      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
+      "videoId": "v7h9bee",
+      "scheduledTime": "Sat, 05 Dec 2026 19:35:00 +0000",
+      "updated": "2026-12-05 10:22:56 PST"
+    },
     {
       "title": "WMI Mission & Vision - Nov 18 TV20261204",
       "link": "https://rumble.com/v7jcwa6-wmi-mission-and-vision-nov-18-tv20261204.html",
@@ -1071,18 +1084,6 @@
       "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
       "videoId": "v7d4za0",
       "updated": "2026-09-10 02:07:06 PDT"
-    },
-    {
-      "title": "The Church Must Be Silent No More & The Nine Faces of God",
-      "link": "https://rumble.com/v7fa6kk-the-church-must-be-silent-no-more-and-the-nine-faces-of-god.html",
-      "pubDate": "Wed, 09 Sep 2026 13:33:12 +0000",
-      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/8c/s8/1/e/R/I/W/eRIWA.OvCc-small-The-Church-Must-Be-Silent-N..jpg",
-      "guid": "445276622",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/videos",
-      "channelName": "WARNING TV - Jonathan Hansen",
-      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
-      "videoId": "v7d3tn2",
-      "updated": "2026-09-22 08:37:01 PDT"
     }
   ]
 }
