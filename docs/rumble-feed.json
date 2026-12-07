@@ -1,9 +1,22 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Sun, 06 Dec 2026 09:37:42 +0000",
-  "updated": "2026-12-06 01:37:42 PST",
+  "generatedAt": "Mon, 07 Dec 2026 08:07:54 +0000",
+  "updated": "2026-12-07 00:07:54 PST",
   "itemCount": 90,
   "items": [
+    {
+      "title": "The Vision of the House - Dec 6",
+      "link": "https://rumble.com/v7jijfi-the-vision-of-the-house-dec-6.html",
+      "pubDate": "Mon, 07 Dec 2026 07:51:46 +0000",
+      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/64/s8/1/E/h/Q/l/EhQlB.OvCc-small-The-Vision-of-the-House-Dec..jpg",
+      "guid": "452385000",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
+      "channelName": "WARNING TV - Jonathan Hansen",
+      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
+      "videoId": "v7hc6i0",
+      "scheduledTime": "Mon, 07 Dec 2026 09:00:00 +0000",
+      "updated": "2026-12-07 00:07:54 PST"
+    },
     {
       "title": "The Forgotten Faces, TV Cut TV20261211",
       "link": "https://rumble.com/v7jgdtu-the-forgotten-faces-tv-cut-tv20261211.html",
@@ -1071,18 +1084,6 @@
       "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
       "videoId": "v7d8vje",
       "updated": "2026-09-12 12:06:59 PDT"
-    },
-    {
-      "title": "Dr. Adalia Hansen At CRE Ministries, Pretoria",
-      "link": "https://rumble.com/v7fdp7m-dr.-adalia-hansen-at-cre-ministries-pretoria.html",
-      "pubDate": "Fri, 11 Sep 2026 16:35:11 +0000",
-      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/f9/s8/1/I/V/k/X/IVkXA.OvCc-small-Dr.-Adalia-Hansen-At-CRE-Mi..jpg",
-      "guid": "445440748",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/videos",
-      "channelName": "The Overcoming Women",
-      "channelUrl": "https://rumble.com/c/c-7899090",
-      "videoId": "v7d7ca4",
-      "updated": "2026-09-11 09:52:11 PDT"
     }
   ]
 }
