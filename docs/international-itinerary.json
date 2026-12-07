@@ -1,7 +1,7 @@
 {
   "title": "International Itinerary",
   "region": "international",
-  "generatedAt": "2026-12-07T19:05:27Z",
+  "generatedAt": "2026-12-07T19:07:30Z",
   "sourceUrl": "https://www.worldministries.org/international-itinerary.aspx",
   "introHtml": "<p>Due to the COVID restrictions which started immediately after I arrived back from Amsterdam, Netherlands, February 2, 2020, my international itinerary already scheduled for the rest of 2020 was cancelled as well as 2021. Only limited national ministry trips were taken.</p>",
   "eventCount": 399,
@@ -65,10 +65,10 @@
     {
       "id": "2027-01-01-ghana",
       "year": 2027,
-      "sort_date": "2027-01-01",
-      "date_text": "January 1 - 3, 2027",
-      "start_date": "2027-01-01",
-      "end_date": "2027-01-03",
+      "sort_date": "2027-02-01",
+      "date_text": "February dates TBD",
+      "start_date": "2027-02-01",
+      "end_date": "2027-02-01",
       "time_text": "",
       "place": "Ghana",
       "city": "",
@@ -88,7 +88,7 @@
       "links": [],
       "body_lines": [],
       "region": "international",
-      "body_html": "<p><strong>Ghana<br /></strong>January 1 - 3, 2027<br /></p>"
+      "body_html": "<p><strong>Ghana<br /></strong>February dates TBD<br /></p>"
     },
     {
       "id": "evt-000396",
@@ -5755,7 +5755,7 @@
     }
   ],
   "lastManualUpdate": {
-    "at": "2026-12-07T19:05:27Z",
-    "note": "Upsert event 2027-01-11-nairobi-kenya"
+    "at": "2026-12-07T19:07:30Z",
+    "note": "Upsert event 2027-01-01-ghana"
   }
 }
