@@ -1,10 +1,10 @@
 {
   "title": "International Itinerary",
   "region": "international",
-  "generatedAt": "2026-11-05T15:00:20Z",
+  "generatedAt": "2026-12-07T18:57:18Z",
   "sourceUrl": "https://www.worldministries.org/international-itinerary.aspx",
   "introHtml": "<p>Due to the COVID restrictions which started immediately after I arrived back from Amsterdam, Netherlands, February 2, 2020, my international itinerary already scheduled for the rest of 2020 was cancelled as well as 2021. Only limited national ministry trips were taken.</p>",
-  "eventCount": 400,
+  "eventCount": 399,
   "events": [
     {
       "id": "2027-01-11-nairobi-kenya",
@@ -89,34 +89,6 @@
       "body_lines": [],
       "region": "international",
       "body_html": "<p><strong>Ghana<br /></strong>January 1 - 3, 2027<br /></p>"
-    },
-    {
-      "id": "2026-12-08-nairobi-kenya",
-      "year": 2026,
-      "sort_date": "2026-12-08",
-      "date_text": "December 8 - 31, 2026",
-      "start_date": "2026-12-08",
-      "end_date": "2026-12-31",
-      "time_text": "",
-      "place": "Nairobi, Kenya",
-      "city": "Nairobi",
-      "state": "",
-      "country": "Kenya",
-      "event_name": "",
-      "event_type": "",
-      "speakers": [],
-      "speaker_verb": "speaking",
-      "hosts": [],
-      "venue": "",
-      "address_lines": [],
-      "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/country-flags/kenya.gif",
-      "flag_alt": "Kenya",
-      "flyer": "",
-      "flyer_alt": "Nairobi, Kenya",
-      "links": [],
-      "body_lines": [],
-      "region": "international",
-      "body_html": "<p><strong>Nairobi, Kenya<br /></strong>December 8 - 31, 2026<br /></p>"
     },
     {
       "id": "evt-000396",
@@ -5783,7 +5755,7 @@
     }
   ],
   "lastManualUpdate": {
-    "at": "2026-11-05T01:57:29Z",
-    "note": "Add Nairobi Kenya Dec 8-31 2026, Ghana Jan 1-3 2027, Liberia Jan 4-11 2027"
+    "at": "2026-12-07T18:57:18Z",
+    "note": "Deleted event 2026-12-08-nairobi-kenya"
   }
 }
