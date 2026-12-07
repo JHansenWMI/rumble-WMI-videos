@@ -1,7 +1,7 @@
 {
   "title": "International Itinerary",
   "region": "international",
-  "generatedAt": "2026-12-07T18:57:18Z",
+  "generatedAt": "2026-12-07T19:05:27Z",
   "sourceUrl": "https://www.worldministries.org/international-itinerary.aspx",
   "introHtml": "<p>Due to the COVID restrictions which started immediately after I arrived back from Amsterdam, Netherlands, February 2, 2020, my international itinerary already scheduled for the rest of 2020 was cancelled as well as 2021. Only limited national ministry trips were taken.</p>",
   "eventCount": 399,
@@ -9,10 +9,10 @@
     {
       "id": "2027-01-11-nairobi-kenya",
       "year": 2027,
-      "sort_date": "2027-01-11",
-      "date_text": "January 11 - 13, 2027",
-      "start_date": "2027-01-11",
-      "end_date": "2027-01-13",
+      "sort_date": "2027-03-11",
+      "date_text": "March or April dates TBD",
+      "start_date": "2027-03-11",
+      "end_date": "2027-03-11",
       "time_text": "",
       "place": "Nairobi, Kenya",
       "city": "Nairobi",
@@ -32,15 +32,15 @@
       "links": [],
       "body_lines": [],
       "region": "international",
-      "body_html": "<p><strong>Nairobi, Kenya<br /></strong>January 11 - 13, 2027<br /></p>"
+      "body_html": "<p><strong>Nairobi, Kenya<br /></strong>March or April dates TBD<br /></p>"
     },
     {
       "id": "2027-01-04-liberia",
       "year": 2027,
-      "sort_date": "2027-01-04",
-      "date_text": "January 4 - 11, 2027",
-      "start_date": "2027-01-04",
-      "end_date": "2027-01-11",
+      "sort_date": "2027-02-01",
+      "date_text": "February dates TBD",
+      "start_date": "2027-02-01",
+      "end_date": "2027-02-01",
       "time_text": "",
       "place": "Liberia",
       "city": "",
@@ -60,7 +60,7 @@
       "links": [],
       "body_lines": [],
       "region": "international",
-      "body_html": "<p><strong>Liberia<br /></strong>January 4 - 11, 2027<br /></p>"
+      "body_html": "<p><strong>Liberia<br /></strong>February dates TBD<br /></p>"
     },
     {
       "id": "2027-01-01-ghana",
@@ -5755,7 +5755,7 @@
     }
   ],
   "lastManualUpdate": {
-    "at": "2026-12-07T18:57:18Z",
-    "note": "Deleted event 2026-12-08-nairobi-kenya"
+    "at": "2026-12-07T19:05:27Z",
+    "note": "Upsert event 2027-01-11-nairobi-kenya"
   }
 }
