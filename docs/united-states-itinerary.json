@@ -1,7 +1,7 @@
 {
   "title": "United States Itinerary",
   "region": "us",
-  "generatedAt": "2026-12-07T23:50:45Z",
+  "generatedAt": "2026-12-09T18:02:00Z",
   "sourceUrl": "https://www.worldministries.org/united-states-itinerary.aspx",
   "introHtml": "",
   "eventCount": 258,
@@ -87,7 +87,9 @@
         "Drs Jonathan & Adalia Hansen"
       ],
       "speaker_verb": "speaking",
-      "hosts": [],
+      "hosts": [
+        "Pastor Steve Bessem"
+      ],
       "venue": "Calvary Worship Center",
       "address_lines": [
         "3030 Northwest Avenue",
@@ -101,7 +103,7 @@
       "body_lines": [],
       "region": "us",
       "flyer_cb": "1795811807",
-      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000258.jpg\" style=\"width: 200px; height: auto;\" alt=\"Bellingham, Washington\" /><br />Bellingham, Washington<br /></strong>Sun, Dec 6th, 2026 — 10:30 AM (Special Sunday Service)<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>"
+      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000258.jpg\" style=\"width: 200px; height: auto;\" alt=\"Bellingham, Washington\" /><br />Bellingham, Washington<br /></strong>Sun, Dec 6th, 2026 — 10:30 AM (Special Sunday Service)<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Host: Pastor Steve Bessem<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>"
     },
     {
       "id": "evt-000256",
@@ -5568,7 +5570,7 @@
     }
   ],
   "lastManualUpdate": {
-    "at": "2026-12-07T23:50:45Z",
-    "note": "Upsert event evt-000259"
+    "at": "2026-12-09T18:02:00Z",
+    "note": "Upsert event evt-000258"
   }
 }
