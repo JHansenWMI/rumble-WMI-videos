@@ -9,11 +9,11 @@
   <array>
     <string>/bin/zsh</string>
     <string>-lc</string>
-    <string>cd /Users/USERNAME/PATH/TO/rumble-WMI-videos &amp;&amp; ./rumble_feed_tick.sh</string>
+    <string>cd /Users/USERNAME/dev/rumbleScraper/rumble-WMI-videos &amp;&amp; ./rumble_feed_tick.sh</string>
   </array>
 
   <key>WorkingDirectory</key>
-  <string>/Users/USERNAME/PATH/TO/rumble-WMI-videos</string>
+  <string>/Users/USERNAME/dev/rumbleScraper/rumble-WMI-videos</string>
 
   <!--
   Tick: rumble_feed_tick.sh

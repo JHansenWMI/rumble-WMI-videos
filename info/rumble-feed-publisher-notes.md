@@ -1,8 +1,8 @@
 # Rumble feed publishers — Mini vs laptop
 
-Copied from the Mini Desktop (`rumble-feed-publisher-notes.md`, 2026-08-23) so both machines have the same recovery story.
+Copied from the Mini (then on its Desktop, now `~/dev/rumbleScraper`; `rumble-feed-publisher-notes.md`, 2026-08-23) so both machines have the same recovery story.
 
-**Status 2026-09-04:** Mini publishes from a sibling worktree at `origin/main` (`…/rumble-WMI-videos-publish`). Desktop WIP (itinerary, etc.) is left untouched. A rejected push retries once inside that worktree (`reset --hard origin/main`, scrape again). Laptop still `--ff-only` with no reset, and still requires a clean working tree.
+**Status 2026-09-04:** Mini publishes from a sibling worktree at `origin/main` (`…/rumble-WMI-videos-publish`). Local WIP (itinerary, etc.) is left untouched. A rejected push retries once inside that worktree (`reset --hard origin/main`, scrape again). Laptop still `--ff-only` with no reset, and still requires a clean working tree.
 
 **Status 2026-08-26:** Section 4 (feed-JSON-only `reset --hard` on the Mini *checkout*) is superseded on Mini by the worktree. Laptop still never resets. Sections 7–8 are historical.
 
@@ -42,7 +42,7 @@ Mini launchd log:
 GitHub Pages is frozen at laptop Saturday 13:00.
 Mini has been a dead publisher since then (still failing Sun 22:00).
 
-Saturday 13:00 is an intentional Mini slot (plist Weekday 6, chapel).
+Saturday 13:00 was an intentional Mini slot at the time (plist Weekday 6, chapel). That slot has since been removed; the installed plist now has only the :05/:20/:35/:50 ticks (see `com.jhansenwmi.rumble-feed.plist.example`).
 Laptop chapel handoff also ran publish_rumble_feed.sh at 13:00.
 That overlap is the whole incident.
 
