@@ -5,6 +5,9 @@
 .publish.lock
 .rumble-tripwire-state
 
+# Year catalog from scrape_rumble_year.py (not the site feed)
+catalog/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

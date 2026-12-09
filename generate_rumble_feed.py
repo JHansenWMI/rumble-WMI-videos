@@ -94,6 +94,7 @@ class FeedItem:
     video_code: str = ""  # slug from list page (e.g. v7bokoc in URL)
     video_embed_id: str = ""  # embed player id (e.g. v79hwo4) from detail page only
     scheduled_time: str = ""  # premiere/livestream start (Rumble live_datetime)
+    duration_seconds: int | None = None  # listing JSON only; omitted from site feed JSON
 
     def as_json(self) -> dict[str, str]:
         item = {
@@ -813,6 +814,25 @@ def stamp_item_json(item: FeedItem, previous: dict | None, now_utc: datetime) ->
     return current
 
 
+def listing_duration_seconds(entry: dict) -> int | None:
+    """Length in seconds from a listing JSON video object. Missing stays None.
+
+    Rumble sends an integer ``duration`` on finished uploads. A live or premiere
+    card may omit it or send 0; 0 is kept so the catalog can tell those apart
+    from a parse miss.
+    """
+    raw = entry.get("duration")
+    if raw is None or raw == "":
+        return None
+    try:
+        seconds = int(raw)
+    except (TypeError, ValueError):
+        return None
+    if seconds < 0:
+        return None
+    return seconds
+
+
 def listing_scheduled_time(entry: dict) -> str:
     """Premiere/livestream start from Rumble listing JSON, if present.
 
@@ -907,6 +927,7 @@ def feeditems_from_listing_entries(entries: list[dict], source_page: str) -> lis
         video_embed_id = ""
         pub_date, timestamp = parse_datetime(str(entry.get("upload_date") or ""))
         scheduled_time = listing_scheduled_time(entry)
+        duration_seconds = listing_duration_seconds(entry)
 
         channel_name = ""
         channel_url = ""
@@ -933,6 +954,7 @@ def feeditems_from_listing_entries(entries: list[dict], source_page: str) -> lis
                 video_code=video_code,
                 video_embed_id=video_embed_id,
                 scheduled_time=scheduled_time,
+                duration_seconds=duration_seconds,
             )
         )
     return items
