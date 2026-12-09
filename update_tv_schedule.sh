@@ -133,7 +133,23 @@ if git diff --cached --quiet; then
   exit 0
 fi
 
+# A feed publish can land on origin between our pull and our push. These jobs
+# only touch schedule files, so rebasing the one new commit is safe. Retry once.
+push_with_one_retry() {
+  if git push origin main; then
+    return 0
+  fi
+  log "Push failed (probably origin moved). Pulling with rebase and trying once more."
+  if git pull --rebase origin main && git push origin main; then
+    log "Push succeeded after rebase."
+    return 0
+  fi
+  git rebase --abort 2>/dev/null || true
+  log "Push failed again after rebase. The commit stays local on main; fix by hand."
+  return 1
+}
+
 git commit -m "Update TV schedule from KAZQ.xlsx"
 log "Pushing to origin/main"
-git push origin main
+push_with_one_retry || exit 1
 log "Done"
