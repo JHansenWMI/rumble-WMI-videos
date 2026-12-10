@@ -1,10 +1,10 @@
 {
   "title": "United States Itinerary",
   "region": "us",
-  "generatedAt": "2026-12-09T18:02:00Z",
+  "generatedAt": "2026-12-10T20:31:53Z",
   "sourceUrl": "https://www.worldministries.org/united-states-itinerary.aspx",
   "introHtml": "",
-  "eventCount": 258,
+  "eventCount": 259,
   "events": [
     {
       "id": "evt-000257",
@@ -68,6 +68,42 @@
       "body_lines": [],
       "region": "us",
       "body_html": "<p><strong>Bellingham, Washington<br /></strong>Thu, Dec 31st, 2026 — Crossover Service<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>"
+    },
+    {
+      "id": "evt-000260",
+      "year": 2026,
+      "sort_date": "2026-12-27",
+      "date_text": "Sun, Dec 27th, 2026",
+      "start_date": "2026-12-27",
+      "end_date": "2026-12-27",
+      "time_text": "10:30 AM – 1:00 PM (Sunday Service)",
+      "place": "Seattle, Washington",
+      "city": "Seattle",
+      "state": "Washington",
+      "country": "United States",
+      "event_name": "",
+      "event_type": "",
+      "speakers": [
+        "Rev. Dr. Adalia Hansen"
+      ],
+      "speaker_verb": "speaking",
+      "hosts": [],
+      "venue": "Life Church International Seattle",
+      "address_lines": [
+        "1727 S 341st Place, Suite C",
+        "Federal Way, WA 98003"
+      ],
+      "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/state-flags/washington.gif",
+      "flag_alt": "Washington",
+      "flyer": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000260.jpg",
+      "flyer_alt": "Seattle, Washington",
+      "links": [],
+      "body_lines": [
+        "https://lifechurchseattle.com/"
+      ],
+      "region": "us",
+      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000260.jpg\" style=\"width: 200px; height: auto;\" alt=\"Seattle, Washington\" /><br />Seattle, Washington<br /></strong>Sun, Dec 27th, 2026 — 10:30 AM – 1:00 PM (Sunday Service)<br />Rev. Dr. Adalia Hansen - Speaking<br />Life Church International Seattle<br />1727 S 341st Place, Suite C<br />Federal Way, WA 98003<br />https://lifechurchseattle.com/<br /></p>",
+      "flyer_cb": "1796934713"
     },
     {
       "id": "evt-000258",
@@ -5570,7 +5606,7 @@
     }
   ],
   "lastManualUpdate": {
-    "at": "2026-12-09T18:02:00Z",
-    "note": "Upsert event evt-000258"
+    "at": "2026-12-10T20:31:53Z",
+    "note": "Upsert event evt-000260"
   }
 }
