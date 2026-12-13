@@ -19,8 +19,11 @@ The script:
   - Leading date = Friday air date
   - Trailing record/source dates in the KAZQ title (e.g. "… 06/19/26") are **removed**
     so the public schedule shows a clean title only.
-- Merges new entries (deduped by air date + cleaned title) and rewrites newest first.
+- Merges entries (deduped by air date + cleaned title) and rewrites newest first.
   Prefers the cleaned title when an older line still has a trailing date.
+- If Excel moves a title to a new air date, drops that title from any other
+  date that is still today or later (America/Los_Angeles). A past air date
+  with the same title stays. Two future dates both listed in Excel both stay.
 
 Requires: pip install openpyxl   (only needed on the machine running the update)
 """
@@ -29,6 +32,7 @@ import argparse
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import sys
 try:
@@ -175,13 +179,40 @@ def title_part(line: str) -> str:
     return line.split(":", 1)[1].strip()
 
 
-def merge_schedules(existing: list[str], new_lines: list[str]) -> list[str]:
+def pacific_today() -> datetime:
+    """Today in America/Los_Angeles, as a naive midnight datetime."""
+    now = datetime.now(ZoneInfo("America/Los_Angeles"))
+    return datetime(now.year, now.month, now.day)
+
+
+def merge_schedules(
+    existing: list[str],
+    new_lines: list[str],
+    today: datetime | None = None,
+) -> list[str]:
     """Union + sort newest first.
 
     Dedup by (air date, title without trailing record date) so
     "Title" and "Title 06/19/26" collapse to one row. Prefer the version
-    **without** the trailing date (cleaned schedule title).
+    without the trailing date.
+
+    When Excel has a title on one or more dates, drop that title from any
+    other schedule date that is still today or later. A past broadcast with
+    the same title stays. Two future Fridays both present in Excel both stay.
     """
+    if today is None:
+        today = pacific_today()
+    today_d = today.date()
+
+    excel_dates: dict[str, set] = {}
+    for line in new_lines:
+        dt = parse_date_from_line(line)
+        if dt is None:
+            continue
+        tit = strip_trailing_date(title_part(line))
+        if tit:
+            excel_dates.setdefault(tit.lower(), set()).add(dt.date())
+
     seen: dict[tuple, str] = {}
     for line in existing + new_lines:
         dt = parse_date_from_line(line)
@@ -207,7 +238,12 @@ def merge_schedules(existing: list[str], new_lines: list[str]) -> list[str]:
             # new_lines come second → Excel wins over stale file text
             seen[key] = cleaned_line
 
-    merged = list(seen.values())
+    merged = []
+    for (air_d, tit_key), cleaned_line in seen.items():
+        assigned = excel_dates.get(tit_key)
+        if assigned and air_d >= today_d and air_d not in assigned:
+            continue
+        merged.append(cleaned_line)
     merged.sort(key=lambda ln: parse_date_from_line(ln) or datetime.min, reverse=True)
     return merged
 

@@ -57,7 +57,7 @@ TV schedule (for Warning TV Broadcasts widget):
 - The list is maintained by merging from the station spreadsheet.
 - Use `update_tv_schedule.py` (run on a machine that can see the file):
     python update_tv_schedule.py --xlsx "/Volumes/Office/Public/01 TV-Radio Spreadsheets/KAZQ.xlsx" --schedule docs/tv-schedule.txt
-  It looks at the last few usable rows, converts the (Sunday) air date codes to actual Friday air dates, removes trailing title dates, and merges only new entries.
+  It looks at the last few usable rows, converts the (Sunday) air date codes to actual Friday air dates, removes trailing title dates, and merges entries. When the sheet moves a title onto a new air date, the old line is dropped if that date is still today or later (Pacific). A past air date with the same title stays.
 - On the production Mac Mini this runs automatically every **Friday at 4:15am** via launchd (`update_tv_schedule.sh` + `com.jhansenwmi.tv-schedule.plist`). That is after rumble’s 4:05 full scrape and radio at 4:10 (Office already spinning); rumble’s :20 tripwire stays free.
   The wrapper handles git pull, runs the updater, and commits/pushes only if the schedule changed.
 - To install on the Mac Mini (or similar):
