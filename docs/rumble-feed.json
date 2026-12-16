@@ -1,21 +1,9 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Wed, 16 Dec 2026 22:07:45 +0000",
-  "updated": "2026-12-16 14:07:45 PST",
+  "generatedAt": "Wed, 16 Dec 2026 22:22:37 +0000",
+  "updated": "2026-12-16 14:22:37 PST",
   "itemCount": 90,
   "items": [
-    {
-      "title": "Hi again",
-      "link": "https://rumble.com/v7k1kw6-hi-again.html",
-      "pubDate": "Wed, 16 Dec 2026 22:04:08 +0000",
-      "media:content": "https://hugh.cdn.rumble.cloud/video/fwe2/5a/s8/6/g/a/d/p/gadpB.OvCc.1.jpg",
-      "guid": "453273360",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
-      "channelName": "WMI Orientation Videos",
-      "channelUrl": "https://rumble.com/c/c-7336441",
-      "videoId": "v7hv7yo",
-      "updated": "2026-12-16 14:07:45 PST"
-    },
     {
       "title": "How was Joseph Elevated by God?",
       "link": "https://rumble.com/shorts/v7jzrs0",
@@ -1083,6 +1071,18 @@
       "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
       "videoId": "v7dnxro",
       "updated": "2026-09-22 13:09:29 PDT"
+    },
+    {
+      "title": "Baverton and Nelspruit Sunday Service in South Africa",
+      "link": "https://rumble.com/shorts/v7f73f8",
+      "pubDate": "Mon, 07 Sep 2026 14:48:18 +0000",
+      "media:content": "https://jhansenwmi.github.io/rumble-WMI-videos/site-thumbs/baberton-nelspruit-sunday-service-16x9.jpg",
+      "guid": "445132574",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/shorts",
+      "channelName": "The Overcoming Women",
+      "channelUrl": "https://rumble.com/c/TheOvercomingWomen",
+      "videoId": "v7d0qhq",
+      "updated": "2026-12-16 14:22:37 PST"
     }
   ]
 }
