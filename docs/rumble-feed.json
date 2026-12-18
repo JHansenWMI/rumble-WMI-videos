@@ -1,9 +1,21 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Fri, 18 Dec 2026 23:37:41 +0000",
-  "updated": "2026-12-18 15:37:41 PST",
+  "generatedAt": "Fri, 18 Dec 2026 23:52:34 +0000",
+  "updated": "2026-12-18 15:52:34 PST",
   "itemCount": 90,
   "items": [
+    {
+      "title": "3 things",
+      "link": "https://rumble.com/v7k5ja4-3-things.html",
+      "pubDate": "Fri, 18 Dec 2026 23:41:57 +0000",
+      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/8f/s8/6/A/d/W/p/AdWpB.OvCc.jpg",
+      "guid": "453457894",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
+      "channelName": "WMI Orientation Videos",
+      "channelUrl": "https://rumble.com/c/c-7336441",
+      "videoId": "v7hz6cm",
+      "updated": "2026-12-18 15:52:34 PST"
+    },
     {
       "title": "2 things",
       "link": "https://rumble.com/v7k5ing-2-things.html",
@@ -1071,18 +1083,6 @@
       "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
       "videoId": "v7drj3w",
       "updated": "2026-09-25 01:22:05 PDT"
-    },
-    {
-      "title": "Dr. Adalia Hansen Ministers at Out of the Valley Church",
-      "link": "https://rumble.com/v7fuons-dr.-adalia-hansen-ministers-at-out-of-the-valley-church.html",
-      "pubDate": "Thu, 24 Sep 2026 08:00:00 +0000",
-      "media:content": "https://hugh.cdn.rumble.cloud/video/fwe2/ef/s8/1/y/n/m/0/ynm0A.OvCc-small-Dr.-Adalia-Hansen-Ministers..jpg",
-      "guid": "446233186",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/videos",
-      "channelName": "The Overcoming Women",
-      "channelUrl": "https://rumble.com/c/c-7899090",
-      "videoId": "v7dobqa",
-      "updated": "2026-09-24 01:07:06 PDT"
     }
   ]
 }
