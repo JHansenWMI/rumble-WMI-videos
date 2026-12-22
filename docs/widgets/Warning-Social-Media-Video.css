@@ -180,6 +180,12 @@
   aspect-ratio: 9 / 16;
 }
 
+/* Rumble's embed poster is 16:9 (qR4e) with the 9:16 still pillarboxed.
+   contain in this 9:16 stage shrinks that still to a postage stamp. */
+#rumbleModal.rw-modal--short video {
+  object-fit: cover !important;
+}
+
 #rumblePlayerWrap > [id^="rumble_embed_"] {
   width: 100% !important;
   max-width: none !important;
