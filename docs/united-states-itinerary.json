@@ -1,11 +1,116 @@
 {
   "title": "United States Itinerary",
   "region": "us",
-  "generatedAt": "2026-12-22T20:41:22Z",
+  "generatedAt": "2026-12-24T19:13:15Z",
   "sourceUrl": "https://www.worldministries.org/united-states-itinerary.aspx",
   "introHtml": "",
-  "eventCount": 259,
+  "eventCount": 262,
   "events": [
+    {
+      "id": "evt-000262",
+      "year": 2027,
+      "sort_date": "2027-01-24",
+      "date_text": "Sun, Jan 24th, 2027",
+      "start_date": "2027-01-24",
+      "end_date": "2027-01-24",
+      "time_text": "10:30 AM",
+      "place": "Waianae, Hawaii",
+      "city": "Waianae",
+      "state": "Hawaii",
+      "country": "United States",
+      "event_name": "",
+      "event_type": "",
+      "speakers": [
+        "Rev. Dr. Jonathan Hansen"
+      ],
+      "speaker_verb": "speaking",
+      "hosts": [
+        "Pastor Annette L. Tupua"
+      ],
+      "venue": "Holy Hill of Zion Church Thy Dwelling Place",
+      "address_lines": [
+        "87-112 Milikami St",
+        "Waianae, HI 96792"
+      ],
+      "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/state-flags/hawaii.gif",
+      "flag_alt": "Hawaii",
+      "flyer": "",
+      "flyer_alt": "Waianae, Hawaii",
+      "links": [],
+      "body_lines": [],
+      "region": "us",
+      "body_html": "<p><strong>Waianae, Hawaii<br /></strong>Sun, Jan 24th, 2027 — 10:30 AM<br />Rev. Dr. Jonathan Hansen - Speaking<br />Host: Pastor Annette L. Tupua<br />Holy Hill of Zion Church Thy Dwelling Place<br />87-112 Milikami St<br />Waianae, HI 96792<br /></p>"
+    },
+    {
+      "id": "evt-000263",
+      "year": 2027,
+      "sort_date": "2027-01-24",
+      "date_text": "Sun, Jan 24th, 2027",
+      "start_date": "2027-01-24",
+      "end_date": "2027-01-24",
+      "time_text": "1:00 PM",
+      "place": "Ewa Beach, Hawaii",
+      "city": "Ewa Beach",
+      "state": "Hawaii",
+      "country": "United States",
+      "event_name": "",
+      "event_type": "",
+      "speakers": [
+        "Rev. Dr. Jonathan Hansen"
+      ],
+      "speaker_verb": "speaking",
+      "hosts": [
+        "Bishop Luigi Figueroa"
+      ],
+      "venue": "Message Of Peace Ministry",
+      "address_lines": [
+        "91 Old Fort Weaver Rd",
+        "Ewa Beach, HI 96706"
+      ],
+      "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/state-flags/hawaii.gif",
+      "flag_alt": "Hawaii",
+      "flyer": "",
+      "flyer_alt": "Ewa Beach, Hawaii",
+      "links": [],
+      "body_lines": [],
+      "region": "us",
+      "body_html": "<p><strong>Ewa Beach, Hawaii<br /></strong>Sun, Jan 24th, 2027 — 1:00 PM<br />Rev. Dr. Jonathan Hansen - Speaking<br />Host: Bishop Luigi Figueroa<br />Message Of Peace Ministry<br />91 Old Fort Weaver Rd<br />Ewa Beach, HI 96706<br /></p>"
+    },
+    {
+      "id": "evt-000261",
+      "year": 2027,
+      "sort_date": "2027-01-17",
+      "date_text": "Sun, Jan 17th, 2027",
+      "start_date": "2027-01-17",
+      "end_date": "2027-01-17",
+      "time_text": "9:30 AM",
+      "place": "Waipahu, Hawaii",
+      "city": "Waipahu",
+      "state": "Hawaii",
+      "country": "United States",
+      "event_name": "",
+      "event_type": "",
+      "speakers": [
+        "Rev. Dr. Jonathan Hansen"
+      ],
+      "speaker_verb": "speaking",
+      "hosts": [
+        "Pastor Peter Kealoha"
+      ],
+      "venue": "LIFE Thru CHRIST Ministries",
+      "address_lines": [
+        "94-165 Leoni Street",
+        "Waipahu, HI 96797"
+      ],
+      "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/state-flags/hawaii.gif",
+      "flag_alt": "Hawaii",
+      "flyer": "",
+      "flyer_alt": "Waipahu, Hawaii",
+      "links": [],
+      "body_lines": [],
+      "region": "us",
+      "body_html": "<p><strong>Waipahu, Hawaii<br /></strong>Sun, Jan 17th, 2027 — 9:30 AM<br />Rev. Dr. Jonathan Hansen - Speaking<br />Host: Pastor Peter Kealoha<br />LIFE Thru CHRIST Ministries<br />94-165 Leoni Street<br />Waipahu, HI 96797<br /></p>"
+    },
     {
       "id": "evt-000257",
       "year": 2027,
@@ -5609,7 +5714,7 @@
     }
   ],
   "lastManualUpdate": {
-    "at": "2026-12-22T20:41:22Z",
-    "note": "Upsert event evt-000260"
+    "at": "2026-12-24T19:13:15Z",
+    "note": "Upsert event evt-000263"
   }
 }
