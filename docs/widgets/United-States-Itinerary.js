@@ -487,6 +487,124 @@
     );
   }
 
+  /* ---------- Display order: newest first, by date and then by start time ----------
+   * The page does not rely on the order of events in the JSON file. Events are
+   * shown newest date first (sort_date, falling back to start_date). Events on
+   * the same date are shown latest start time first (e.g. 1:00 PM above
+   * 10:30 AM). When same-day events can't be ordered by time (one or both have
+   * no readable time, or the times are equal), or an event has no readable
+   * date, the original JSON order is kept. The input array is not modified.
+   */
+  var ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  // "9:30 AM", "1 pm", "10pm", "7PM", "6:30 a.m." (the \b keeps "AM730" out)
+  var CLOCK_RE = /\b(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b/gi;
+  // Start without am/pm, joined to a later time that has one:
+  // "11:30 - 2:00 PM", "12:00 to 3:00 PM", "4:00–7:00pm", "9:00 & 11:00 AM"
+  var RANGE_RE =
+    /\b(\d{1,2})(?::(\d{2}))?\s*(?:[-\u2013\u2014]|&|\bto\b|\band\b)\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m\.?\b/gi;
+
+  function plainText(value) {
+    return String(value == null ? "" : value)
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&nbsp;|&#160;/gi, " ")
+      .replace(/&amp;/gi, "&");
+  }
+
+  function eventDateKey(ev) {
+    var candidates = [ev.sort_date, ev.start_date];
+    for (var i = 0; i < candidates.length; i++) {
+      var v = candidates[i] == null ? "" : String(candidates[i]).trim();
+      if (ISO_DATE_RE.test(v)) return v;
+    }
+    return "";
+  }
+
+  function clockToMinutes(hour, minute, meridiem) {
+    var h = Number(hour);
+    var m = minute == null || minute === "" ? 0 : Number(minute);
+    if (!(h >= 1 && h <= 12) || !(m >= 0 && m <= 59)) return null;
+    var pm = String(meridiem).toLowerCase() === "p";
+    if (h === 12) h = 0;
+    return (pm ? h + 12 : h) * 60 + m;
+  }
+
+  /** Start time in minutes after midnight, or null when no clock time is found. */
+  function firstClockMinutes(text) {
+    var s = plainText(text);
+    if (!s) return null;
+    var found = [];
+    var match;
+    CLOCK_RE.lastIndex = 0;
+    while ((match = CLOCK_RE.exec(s))) {
+      // Skip "Doors open at 4:00 pm" so the event's own start time is used.
+      var before = s.slice(Math.max(0, match.index - 24), match.index).toLowerCase();
+      if (/doors?\s+(?:will\s+)?open/.test(before)) continue;
+      var mins = clockToMinutes(match[1], match[2], match[3]);
+      if (mins != null) found.push({ index: match.index, minutes: mins });
+    }
+    RANGE_RE.lastIndex = 0;
+    while ((match = RANGE_RE.exec(s))) {
+      var startHasMeridiem = /^\s*[ap]/i.test(
+        s.slice(match.index + match[1].length + (match[2] ? match[2].length + 1 : 0))
+      );
+      if (startHasMeridiem) continue; // already captured by CLOCK_RE
+      var beforeRange = s.slice(Math.max(0, match.index - 24), match.index).toLowerCase();
+      if (/doors?\s+(?:will\s+)?open/.test(beforeRange)) continue;
+      var endMer = String(match[5]).toLowerCase();
+      var startHour = Number(match[1]);
+      var endHour = Number(match[3]);
+      // "11:30 - 2:00 PM" starts in the morning; "6:00 - 7:00 AM" stays morning.
+      var startMer = endMer;
+      if (endMer === "p" && startHour > endHour && startHour !== 12) startMer = "a";
+      var rmins = clockToMinutes(match[1], match[2], startMer);
+      if (rmins != null) found.push({ index: match.index, minutes: rmins });
+    }
+    if (!found.length) return null;
+    found.sort(function (a, b) {
+      return a.index - b.index;
+    });
+    return found[0].minutes;
+  }
+
+  function eventStartMinutes(ev) {
+    var sources = [ev.time_text, ev.date_text, ev.body_html];
+    for (var i = 0; i < sources.length; i++) {
+      if (sources[i] == null || sources[i] === "") continue;
+      var mins = firstClockMinutes(sources[i]);
+      if (mins != null) return mins;
+    }
+    return null;
+  }
+
+  function sortEventsForDisplay(events) {
+    var items = [];
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i] || {};
+      items.push({
+        ev: events[i],
+        index: i,
+        date: eventDateKey(ev),
+        minutes: eventStartMinutes(ev),
+      });
+    }
+    items.sort(function (a, b) {
+      if (a.date && b.date) {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1; // newest date first
+        if (
+          a.minutes != null &&
+          b.minutes != null &&
+          a.minutes !== b.minutes
+        ) {
+          return b.minutes - a.minutes; // same day: latest start time first
+        }
+      }
+      return a.index - b.index; // stable: keep the JSON order
+    });
+    var out = [];
+    for (var j = 0; j < items.length; j++) out.push(items[j].ev);
+    return out;
+  }
+
   function render(container, data) {
     var html = [];
     if (data.introHtml) {
@@ -494,7 +612,7 @@
     }
     html.push('<table class="events-list wmi-itinerary-table"><tbody>');
 
-    var events = data.events || [];
+    var events = sortEventsForDisplay(data.events || []);
     var years = collectYears(events);
     var openYears = defaultOpenYears(years);
     var lastYear = null;
