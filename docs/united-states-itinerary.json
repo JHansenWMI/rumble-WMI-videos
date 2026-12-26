@@ -1,7 +1,7 @@
 {
   "title": "United States Itinerary",
   "region": "us",
-  "generatedAt": "2026-12-26T18:36:43Z",
+  "generatedAt": "2026-12-26T18:52:45Z",
   "sourceUrl": "https://www.worldministries.org/united-states-itinerary.aspx",
   "introHtml": "",
   "eventCount": 262,
@@ -148,7 +148,7 @@
       "date_text": "Thu, Dec 31st, 2026",
       "start_date": "2026-12-31",
       "end_date": "2026-12-31",
-      "time_text": "Crossover Service",
+      "time_text": "9:30 PM (Crossover Service)",
       "place": "Bellingham, Washington",
       "city": "Bellingham",
       "state": "Washington",
@@ -172,7 +172,7 @@
       "links": [],
       "body_lines": [],
       "region": "us",
-      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000259.jpg\" style=\"width: 200px; height: auto;\" alt=\"Bellingham, Washington\" /><br />Bellingham, Washington<br /></strong>Thu, Dec 31st, 2026 — Crossover Service<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>",
+      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000259.jpg\" style=\"width: 200px; height: auto;\" alt=\"Bellingham, Washington\" /><br />Bellingham, Washington<br /></strong>Thu, Dec 31st, 2026 — 9:30 PM (Crossover Service)<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>",
       "flyer_cb": "1798310203"
     },
     {
