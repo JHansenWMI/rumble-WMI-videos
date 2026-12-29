@@ -167,12 +167,13 @@
       ],
       "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/state-flags/washington.gif",
       "flag_alt": "Washington",
-      "flyer": "",
+      "flyer": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000264.jpg",
       "flyer_alt": "Bellingham, Washington",
       "links": [],
       "body_lines": [],
       "region": "us",
-      "body_html": "<p><strong>Bellingham, Washington<br /></strong>Sun, Jan 10th, 2027 — 10:30 AM<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>"
+      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000264.jpg\" style=\"width: 200px; height: auto;\" alt=\"Bellingham, Washington\" /><br />Bellingham, Washington<br /></strong>Sun, Jan 10th, 2027 — 10:30 AM<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>",
+      "flyer_cb": "1798572707"
     },
     {
       "id": "evt-000260",
