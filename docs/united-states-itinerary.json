@@ -1,7 +1,7 @@
 {
   "title": "United States Itinerary",
   "region": "us",
-  "generatedAt": "2026-12-26T18:52:45Z",
+  "generatedAt": "2026-12-29T16:52:07Z",
   "sourceUrl": "https://www.worldministries.org/united-states-itinerary.aspx",
   "introHtml": "",
   "eventCount": 262,
@@ -142,13 +142,13 @@
       "body_html": "<p><strong>Oahu, Hawaii<br /></strong>Jan 16-26, 2027<br />Drs Jonathan &amp; Adalia Hansen ministering<br /></p>"
     },
     {
-      "id": "evt-000259",
-      "year": 2026,
-      "sort_date": "2026-12-31",
-      "date_text": "Thu, Dec 31st, 2026",
-      "start_date": "2026-12-31",
-      "end_date": "2026-12-31",
-      "time_text": "9:30 PM (Crossover Service)",
+      "id": "evt-000264",
+      "year": 2027,
+      "sort_date": "2027-01-10",
+      "date_text": "Sun, Jan 10th, 2027",
+      "start_date": "2027-01-10",
+      "end_date": "2027-01-10",
+      "time_text": "10:30 AM",
       "place": "Bellingham, Washington",
       "city": "Bellingham",
       "state": "Washington",
@@ -167,13 +167,12 @@
       ],
       "flag": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/state-flags/washington.gif",
       "flag_alt": "Washington",
-      "flyer": "https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000259.jpg",
+      "flyer": "",
       "flyer_alt": "Bellingham, Washington",
       "links": [],
       "body_lines": [],
       "region": "us",
-      "body_html": "<p><strong><img src=\"https://jhansenwmi.github.io/rumble-WMI-videos/itinerary-assets/evt-000259.jpg\" style=\"width: 200px; height: auto;\" alt=\"Bellingham, Washington\" /><br />Bellingham, Washington<br /></strong>Thu, Dec 31st, 2026 — 9:30 PM (Crossover Service)<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>",
-      "flyer_cb": "1798310203"
+      "body_html": "<p><strong>Bellingham, Washington<br /></strong>Sun, Jan 10th, 2027 — 10:30 AM<br />Drs Jonathan &amp; Adalia Hansen - Speaking<br />Calvary Worship Center<br />3030 Northwest Avenue<br />Bellingham, WA<br /></p>"
     },
     {
       "id": "evt-000260",
