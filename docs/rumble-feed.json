@@ -1,9 +1,22 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Mon, 28 Dec 2026 10:37:31 +0000",
-  "updated": "2026-12-28 02:37:31 PST",
+  "generatedAt": "Wed, 30 Dec 2026 01:52:38 +0000",
+  "updated": "2026-12-29 17:52:38 PST",
   "itemCount": 90,
   "items": [
+    {
+      "title": "Will I Find Faith? - Dec 29 - Pastor Steve Bessem",
+      "link": "https://rumble.com/v7kt7bq-warning-with-dr-hansen-and-pastor-steve-bessem.html",
+      "pubDate": "Wed, 30 Dec 2026 01:36:10 +0000",
+      "media:content": "https://hugh.cdn.rumble.cloud/video/fwe2/44/s8/6/u/P/9/t/uP9tB.OvCc.jpg",
+      "guid": "454562144",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
+      "channelName": "WARNING TV - Jonathan Hansen",
+      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
+      "videoId": "v7imue8",
+      "scheduledTime": "Wed, 30 Dec 2026 02:15:00 +0000",
+      "updated": "2026-12-29 17:52:38 PST"
+    },
     {
       "title": "Gates Open, Ground Taken - Dec 27",
       "link": "https://rumble.com/v7ko8gg-gates-open-ground-taken-dec-27.html",
@@ -1071,18 +1084,6 @@
       "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
       "videoId": "v7e5pxe",
       "updated": "2026-10-03 12:06:56 PDT"
-    },
-    {
-      "title": "Why Did God Raise Up Adversaries Against King Solomon TV20261002",
-      "link": "https://rumble.com/v7g810u-why-did-god-raise-up-adversaries-against-king-solomon-tv20261002.html",
-      "pubDate": "Fri, 02 Oct 2026 07:55:00 +0000",
-      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/14/s8/1/U/m/K/2/UmK2A.OvCc-small-Why-Did-God-Raise-Up-Advers..jpg",
-      "guid": "446855736",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/videos",
-      "channelName": "WARNING TV - Jonathan Hansen",
-      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
-      "videoId": "v7e1o3c",
-      "updated": "2026-10-02 01:07:01 PDT"
     }
   ]
 }
