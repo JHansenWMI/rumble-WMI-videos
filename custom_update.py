@@ -50,6 +50,12 @@ OVERRIDES_BY_GUID = {
     "447208916": {
         "pub_date": "Sun, 04 Oct 2026 09:00:00 +0000",
     },
+    # Help Us Help Them. Livestream 30 Dec 2026, 06:00 PST (14:00 UTC).
+    # Rumble's own title has no date; the site title follows Title:.
+    "454615898": {
+        "title": "Help Us Help Them - Dec 30",
+        "pub_date": "Wed, 30 Dec 2026 14:00:00 +0000",
+    },
 }
 
 _FEEDITEM_FIELDS = {
