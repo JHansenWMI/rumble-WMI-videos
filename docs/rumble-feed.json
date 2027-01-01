@@ -1,9 +1,22 @@
 {
   "title": "Rumble videos",
-  "generatedAt": "Thu, 31 Dec 2026 09:37:31 +0000",
-  "updated": "2026-12-31 01:37:31 PST",
+  "generatedAt": "Fri, 01 Jan 2027 07:07:34 +0000",
+  "updated": "2026-12-31 23:07:34 PST",
   "itemCount": 90,
   "items": [
+    {
+      "title": "Let Us Stay Awake - Dr. Kim Ji-Hye - Oct 28, 2026 - Seoul, Korea",
+      "link": "https://rumble.com/v7kyh7k-let-us-stay-awake-dr.-kim-ji-hye-oct-28-2026-seoul-korea.html",
+      "pubDate": "Fri, 01 Jan 2027 07:04:33 +0000",
+      "media:content": "https://hugh.cdn.rumble.cloud/video/fww1/d5/s8/1/G/U/5/u/GU5uB.OvCc-small-Let-Us-Stay-Awake-Dr.-Kim-J..jpg",
+      "guid": "454808234",
+      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/livestreams",
+      "channelName": "WARNING TV - Jonathan Hansen",
+      "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
+      "videoId": "v7is4a2",
+      "scheduledTime": "Fri, 01 Jan 2027 09:00:00 +0000",
+      "updated": "2026-12-31 23:07:34 PST"
+    },
     {
       "title": "Sacrifice is a Face of the Holy Spirit - Aug 20 TV20270108",
       "link": "https://rumble.com/v7kvr6a-sacrifice-is-a-face-of-the-holy-spirit-aug-20-tv20270108.html",
@@ -1071,18 +1084,6 @@
       "channelUrl": "https://rumble.com/c/WarningTVJonathanHansen",
       "videoId": "v7ea2ao",
       "updated": "2026-10-16 07:22:16 PDT"
-    },
-    {
-      "title": "Rev. Dr. Adalia Hansen Ministers at Dominion Conference - Sep 16th - Cape Town, South Africa",
-      "link": "https://rumble.com/v7gfmru-rev.-dr.-adalia-hansen-ministers-at-dominion-conference-tongaat-south-afric.html",
-      "pubDate": "Mon, 05 Oct 2026 19:31:13 +0000",
-      "media:content": "https://hugh.cdn.rumble.cloud/video/fwe2/ef/s8/1/k/0/6/3/k063A.OvCc-small-Rev.-Dr.-Adalia-Hansen-Mini..jpg",
-      "guid": "447210516",
-      "sourcePage": "https://rumble.com/user/DrJonathanHansenWMI/videos",
-      "channelName": "The Overcoming Women",
-      "channelUrl": "https://rumble.com/c/TheOvercomingWomen",
-      "videoId": "v7e99uc",
-      "updated": "2026-11-07 10:37:30 PST"
     }
   ]
 }
